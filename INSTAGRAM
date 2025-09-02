@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Instagram</title>
+  <meta name="description" content="Follow me on Instagram and check out my latest post." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --card: #151518;
+      --text: #e9e9ee;
+      --muted: #a3a3ad;
+      --accent: #ff2a7a;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 90% -10%, #31142e 0%, transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, #142c31 0%, transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .wrap { width: 100%; max-width: 960px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.0));
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .row { display: grid; gap: 24px; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .row { grid-template-columns: 1.2fr 1fr; } }
+    h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 0 0 8px; }
+    p { margin: 0 0 16px; color: var(--muted); }
+    .button {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: #111;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform .08s ease, filter .2s ease;
+    }
+    .button:hover { transform: translateY(-1px); filter: brightness(0.95); }
+    .badge { display:inline-block; padding: 4px 10px; font-size: 12px; border:1px solid rgba(255,255,255,0.25); border-radius:999px; margin-bottom:12px; color:var(--muted); }
+    .post-embed { background: var(--card); border-radius: calc(var(--radius) - 8px); padding: 12px; }
+    .tip { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    /* Make Instagram embed responsive */
+    .embed-container { position: relative; width: 100%; }
+    blockquote.instagram-media { min-width: 0 !important; max-width: 100% !important; width: 100% !important; margin: 0 auto !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row">
+        <section>
+          <span class="badge">Instagram</span>
+          <h1>Follow me on Instagram</h1>
+          <p>Click the button to visit my profile and see more posts.</p>
+          <!-- TODO: Replace INSTAGRAM_USERNAME with your actual username -->
+          <a class="button" href="https://instagram.com/INSTAGRAM_USERNAME" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Open Instagram
+          </a>
+          <p class="tip">Tip: You can also embed a specific post below. Just replace the URL and keep the script.</p>
+        </section>
+        <section>
+          <div class="post-embed">
+            <div class="embed-container">
+              <!-- Replace POST_URL with a public Instagram photo/reel URL you want to embed
+                   Example: https://www.instagram.com/p/Cx123abcde/ -->
+              <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="POST_URL" data-instgrm-version="14"></blockquote>
+            </div>
+            <div class="tip">If the embed doesn't appear, make sure the post is public and refresh after updating the URL.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="tip" style="margin-top:12px; text-align:center;">
+      <!-- Notes for you (safe to delete):
+        1) Replace INSTAGRAM_USERNAME and POST_URL.
+        2) The script below must stay on the page for embeds to render.
+        3) You can duplicate the blockquote to embed multiple posts.
+      -->
+      Built with a lightweight, responsive layout.
+    </div>
+  </div>
+
+  <!-- Instagram embed script (required for the blockquote to render) -->
+  <script async src="https://www.instagram.com/embed.js"></sc
